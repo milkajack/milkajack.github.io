@@ -2,12 +2,6 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const T = {
-    ru: { on: "Онлайн", off: "Не в сети, пишите", city: t => t + " в Варшаве" },
-    uk: { on: "Онлайн", off: "Не в мережі, пишіть", city: t => t + " у Варшаві" },
-    en: { on: "Online now", off: "Offline, open for projects", city: t => t + " in Warsaw" }
-  }[root.lang];
-
   // Language: keep the open tab when switching and remember the choice for the next visit
   $$(".lang a").forEach(a => a.addEventListener("click", () => {
     a.hash = location.hash;
@@ -24,22 +18,10 @@
   sw.addEventListener("click", () => {
     const t = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", t); } catch (_) {}
-    document.startViewTransition && !still.matches ? document.startViewTransition(() => setTheme(t)) : setTheme(t);
+    // colours change at once and only the knob slides: fading the whole page made it jerk
+    root.classList.add("flip"); setTheme(t);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("flip")));
   });
-
-  // Availability, based on Warsaw time
-  const st = $(".status");
-  if (st) {
-    const [from, to] = st.dataset.hours.split("-").map(Number);
-    const tick = () => {
-      const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" }).format(new Date());
-      const h = parseInt(time, 10), on = h >= from && h < to;
-      st.classList.toggle("on", on);
-      $("[data-state]", st).textContent = on ? T.on : T.off;
-      $("[data-clock]", st).textContent = T.city(time);
-    };
-    tick(); setInterval(tick, 15000);
-  }
 
   // Tabs with real URLs (#services and so on)
   const tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]'), main = $("main");

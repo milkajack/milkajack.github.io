@@ -41,6 +41,7 @@ main:focus{outline:none}
 .theme{position:relative;display:flex;padding:4px;border-radius:99px;background:var(--sf);height:44px;align-items:center;flex:none}
 .theme::before{content:"";position:absolute;left:4px;width:36px;height:36px;border-radius:50%;background:var(--bg);box-shadow:0 1px 2px oklch(0 0 0/.12);transition:transform .35s var(--ease)}
 [data-theme=dark] .theme::before{transform:translateX(36px);background:var(--sf2)}
+.flip *{transition:none!important}
 .theme span{position:relative;display:grid;place-items:center;width:36px;height:36px;font-size:17px}
 
 /* one width for all three languages, so the header does not jump when the language changes */
@@ -61,8 +62,7 @@ main:focus{outline:none}
 .who span{display:block;font-size:14px}
 .status{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:99px;background:var(--sf);font-size:14px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--mt)}
-.status.on i{background:var(--on);animation:ping 2.4s infinite}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--on);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--on) 55%,#0000)}60%,100%{box-shadow:0 0 0 7px #0000}}
 .side h1{margin-top:20px;font-size:32px;line-height:1.08;letter-spacing:-.035em}
 .bio{margin-top:14px;color:var(--mt)}
@@ -118,7 +118,7 @@ main:focus{outline:none}
 .card a{display:flex;flex-direction:column;height:calc(75cqw + 48px);border-radius:var(--r)}
 .mask{flex:1;min-height:0;overflow:hidden;border-radius:var(--r);isolation:isolate}
 .card .stage{height:75cqw;transform-origin:50% 0;transition:transform .7s var(--ease)}
-.card .cap{height:48px;flex:none}
+.card .cap{height:48px;flex:none}.card .cap h3{white-space:nowrap}
 .more{flex:none;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s}
 .more p{overflow:hidden;min-height:0;padding:0 6px;color:var(--mt);font-size:16px;line-height:1.35}
 .card a:hover .more,.card a:focus-visible .more{grid-template-rows:1fr;opacity:1}
@@ -273,7 +273,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 :lang(ru) .panel .lead,:lang(uk) .panel .lead{font-size:clamp(28px,3.2vw,46px);max-width:20ch}
 /* no room next to the tabs: the switch moves to the left panel */
 @media (max-width:1180px){.lang.in-bar{display:none}.lang.in-side{display:flex}}
-@media (min-width:1000px) and (max-width:1180px){.status [data-clock]{display:none}}
+@media (min-width:1000px) and (max-width:1220px){.side-top{gap:10px}.who span{font-size:13px;letter-spacing:-.01em;white-space:nowrap}.meta{gap:6px}.status{font-size:13px;gap:6px;padding:7px 10px;white-space:nowrap}.side .lang a{min-width:32px;padding:0 4px}}
 @media (min-width:1600px){:root{--side:420px}.side h1{font-size:38px}.bio{font-size:17px}}
 @media (max-height:780px) and (min-width:1000px){.side h1{font-size:28px;margin-top:16px}.bio{margin-top:10px;font-size:15px}.stats{margin:14px 0}.meta{margin-top:14px}.reviews blockquote{font-size:16px}}
 @media (max-width:1240px) and (min-width:1000px){:root{--side:330px}.side h1{font-size:28px}.steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}.cap .kind{display:none}}
