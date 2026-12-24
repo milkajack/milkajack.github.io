@@ -222,7 +222,7 @@ main:focus{outline:none}
 @media (min-width:1000px){
  .home main:has(#awards:not([hidden])){height:100dvh;min-height:600px}
  #awards:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(16px,4vh,40px) 20px 0}
- #awards .lead{margin-bottom:clamp(20px,5vh,56px);flex:none}
+ #awards .lead{max-width:none;width:min(100%,28ch);text-wrap:balance;margin-bottom:clamp(20px,5vh,56px);flex:none}
  #awards .awards{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
  #awards li{container-type:inline-size;min-height:0}
  #awards li a{height:100%;display:flex;flex-direction:column}
