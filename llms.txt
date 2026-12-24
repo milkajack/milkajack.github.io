@@ -13,11 +13,11 @@
 
 ## Case studies
 - [Kolaba](https://milkajack.github.io/work/kolaba.html): UI/UX design for Kolaba, a mobile-first platform that connects UGC creators with businesses: video portfolios, job posts, applicants and reviews.
-- [SCRIDE](https://milkajack.github.io/work/scride.html): Product design for SCRIDE, a white-label iGaming SaaS platform: brandable player experience, original games, operator back office and responsive website.
 - [Banana Padel](https://milkajack.github.io/work/banana-padel.html): UI/UX design for Banana Padel, an iOS and Android app for organising padel tournaments, with an administration panel, TV version and marketing website.
-- [PandaWin](https://milkajack.github.io/work/pandawin.html): UI/UX design for PandaWin, an online casino platform for web and mobile: 110+ layouts and states, 40+ mobile screens and 50+ modal states.
 - [RAITRAFF](https://milkajack.github.io/work/raitraff.html): UI/UX design and responsive development for RAITRAFF, an influencer marketing company, with a WordPress panel for managing content.
+- [SCRIDE](https://milkajack.github.io/work/scride.html): Product design for SCRIDE, a white-label iGaming SaaS platform: brandable player experience, original games, operator back office and responsive website.
 - [Azerux](https://milkajack.github.io/work/azerux.html): Website design for Azerux, a cybersecurity company: DDoS protection and security services presented with clarity, depth and confidence.
+- [PandaWin](https://milkajack.github.io/work/pandawin.html): UI/UX design for PandaWin, an online casino platform for web and mobile: 110+ layouts and states, 40+ mobile screens and 50+ modal states.
 - [MR.BONE](https://milkajack.github.io/work/mrbone.html): Art direction, UX/UI and motion for MR.BONE, a character-led NFT collection site. Winner of Favourite Web Design at WD Awards.
 - [Storm Traffic](https://milkajack.github.io/work/storm-traffic.html): Strategy, UX/UI design, illustration and motion for Storm Traffic, an international affiliate marketing team hiring media buyers.
 - [Black Ring](https://milkajack.github.io/work/black-ring.html): Brand direction, UX/UI, 3D and motion for Black Ring, an entertainment marketing company with a dark, high-impact corporate website.

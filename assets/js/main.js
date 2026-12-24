@@ -3,9 +3,9 @@
   const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)");
 
   const T = {
-    ru: { on: "Онлайн", off: "Не в сети, пишите", city: t => t + " в Варшаве", play: "Запустить анимацию", pause: "Остановить анимацию", playR: "Запустить отзывы", pauseR: "Остановить отзывы" },
-    uk: { on: "Онлайн", off: "Не в мережі, пишіть", city: t => t + " у Варшаві", play: "Запустити анімацію", pause: "Зупинити анімацію", playR: "Запустити відгуки", pauseR: "Зупинити відгуки" },
-    en: { on: "Online now", off: "Offline, open for projects", city: t => t + " in Warsaw", play: "Play animation", pause: "Pause animation", playR: "Play reviews", pauseR: "Pause reviews" }
+    ru: { on: "Онлайн", off: "Не в сети, пишите", city: t => t + " в Варшаве" },
+    uk: { on: "Онлайн", off: "Не в мережі, пишіть", city: t => t + " у Варшаві" },
+    en: { on: "Online now", off: "Offline, open for projects", city: t => t + " in Warsaw" }
   }[root.lang];
 
   // Language: keep the open tab when switching
@@ -63,17 +63,15 @@
   // Reviews: change every 6 seconds, wait while the pointer or keyboard focus is inside
   const rv = $(".reviews");
   if (rv) {
-    const list = $("ul", rv), n = list.children.length, pb = $(".rev-pause", rv);
-    let off = still.matches, timer;
+    const list = $("ul", rv), n = list.children.length;
+    let timer;
     const at = () => Math.round(list.scrollLeft / list.clientWidth);
     const go = d => list.scrollTo({ left: ((at() + d + n) % n) * list.clientWidth, behavior: still.matches ? "instant" : "smooth" });
     const busy = () => document.hidden || (matchMedia("(hover: hover)").matches && list.matches(":hover")) || !!$(":focus-visible", rv);
-    const arm = () => { clearInterval(timer); if (!off) timer = setInterval(() => { if (!busy()) go(1); }, 6000); };
-    const label = () => { pb.setAttribute("aria-pressed", off); pb.setAttribute("aria-label", off ? T.playR : T.pauseR); };
+    const arm = () => { clearInterval(timer); if (!still.matches) timer = setInterval(() => { if (!busy()) go(1); }, 6000); };
     $$("[data-dir]", rv).forEach(b => b.addEventListener("click", () => { go(+b.dataset.dir); arm(); }));
-    pb.addEventListener("click", () => { off = !off; label(); arm(); });
     list.addEventListener("touchstart", arm, { passive: true });
-    label(); arm();
+    arm();
   }
 
   // Stages: case headers and app covers always run; site covers scroll on hover (CSS), or in view on touch screens
@@ -82,14 +80,6 @@
   $$(".stage").forEach(s => {
     seen.observe(s);
     if (s.closest(".hero, .loop") || touch.matches) s.classList.add("auto");
-  });
-  $$(".pause").forEach(b => {
-    const s = $(".stage", b.parentElement);
-    if (still.matches) { b.remove(); return; }
-    b.addEventListener("click", () => {
-      const off = s.classList.toggle("paused");
-      b.setAttribute("aria-pressed", off); b.setAttribute("aria-label", off ? T.play : T.pause);
-    });
   });
 
   // Kolaba: screens step through the phone in the middle, endlessly. Hover freezes them mid-move and lets them continue.
@@ -101,16 +91,14 @@
     go(false);
     if (still.matches) return;
     const moves = () => strip.getAnimations();
-    const frozen = () => hold || st.classList.contains("paused");
-    const sync = () => moves().forEach(a => frozen() ? a.pause() : a.play());
+    const sync = () => moves().forEach(a => hold ? a.pause() : a.play());
     if (card && !touch.matches) {
       card.addEventListener("pointerenter", () => { hold = true; sync(); });
       card.addEventListener("pointerleave", () => { hold = false; sync(); });
     }
-    new MutationObserver(sync).observe(st, { attributes: true, attributeFilter: ["class"] });
     setInterval(() => {
       const now = performance.now(), dt = Math.min(now - last, 200); last = now;
-      if (document.hidden || frozen() || !st.classList.contains("seen") || moves().length) return;
+      if (document.hidden || hold || !st.classList.contains("seen") || moves().length) return;
       if ((wait += dt) < 1300) return;
       wait = 0;
       if (i >= n * 2) { i -= n; go(false); strip.offsetWidth; }
