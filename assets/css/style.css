@@ -218,12 +218,16 @@ main:focus{outline:none}
 
 /* case page */
 .case .bar{padding:0 var(--g)}.case .bar .blur{left:0;right:0}.case .bar nav:not(.lang){margin-right:auto}
-.hero{position:relative;margin:0 var(--g);height:min(calc(100dvh - 236px),820px);min-height:440px}
+/* the cover stays pinned under the header while the page slides up over it: it gets shorter from the bottom and its top never moves */
+.hero{position:sticky;top:72px;z-index:0;margin:0 var(--g);height:min(calc(100dvh - 236px),820px);min-height:440px}
 .hero .stage{height:100%;border-radius:var(--r)}
 .hero .stage>.dev{animation:enter 1.3s var(--ease) both}
 .hero .s-monitor .dev{animation-name:enter3d}
 @keyframes enter{from{transform:translateY(22%) scale(.92);opacity:0}}
 @keyframes enter3d{from{transform:translateY(20%) rotateX(26deg) rotateY(-26deg);opacity:0}}
+.wrap{position:relative;z-index:1;background:var(--bg)}
+.wrap::before{content:"";position:absolute;bottom:100%;left:var(--g);right:var(--g);height:var(--r);pointer-events:none;background:radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),var(--bg) var(--r)) 0 0/var(--r) 100% no-repeat,radial-gradient(circle at 0 0,#0000 calc(var(--r) - .5px),var(--bg) var(--r)) 100% 0/var(--r) 100% no-repeat}
+.hero.gone{visibility:hidden}
 .wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,3fr);gap:48px;padding:36px 20px 20px}
 .facts{position:sticky;top:88px;align-self:start;max-height:calc(100dvh - 100px);overflow-y:auto;scrollbar-width:none}
 .facts h1{font-size:clamp(40px,4.2vw,68px);line-height:.98;letter-spacing:-.05em;margin:0 0 20px -.03em;padding:.04em 0 .1em .03em}
@@ -285,7 +289,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
  .steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}
  .dock{display:block;position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
  .dock .btn{width:100%;min-height:52px;font-size:16px;box-shadow:0 1px 2px oklch(0 0 0/.2),0 10px 28px oklch(0 0 0/.22)}
- .hero{height:min(66dvh,150vw);min-height:360px}
+ .hero{top:60px;height:min(66dvh,150vw);min-height:360px}
  .hero:has(.s-image){height:auto;min-height:0;aspect-ratio:4/3}
  .case .bar .btn:not(.quiet){display:none}
  .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 12px 92px}

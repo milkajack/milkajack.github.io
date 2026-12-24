@@ -78,9 +78,19 @@
   const touch = matchMedia("(hover: none)");
   const seen = new IntersectionObserver(es => es.forEach(x => { x.target.classList.toggle("seen", x.isIntersecting); }), { threshold: .35 });
   $$(".stage").forEach(s => {
-    seen.observe(s);
+    if (!s.closest(".hero")) seen.observe(s);
     if (s.closest(".hero, .loop") || touch.matches) s.classList.add("auto");
   });
+
+  // Case cover: the page covers it on scroll; once it is fully covered the animation rests
+  const hero = $(".hero"), wrap = $(".wrap");
+  if (hero) {
+    const check = () => {
+      const open = wrap.getBoundingClientRect().top > parseFloat(getComputedStyle(hero).top) + 1;
+      hero.classList.toggle("gone", !open); $(".stage", hero).classList.toggle("seen", open);
+    };
+    addEventListener("scroll", check, { passive: true }); addEventListener("resize", check); check();
+  }
 
   // Covers further down load right after the page, so a fast scroll never meets an empty screen
   addEventListener("load", () => $$('.card img[loading="lazy"]').forEach(i => { i.loading = "eager"; }));
