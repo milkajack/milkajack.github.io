@@ -82,6 +82,9 @@
     if (s.closest(".hero, .loop") || touch.matches) s.classList.add("auto");
   });
 
+  // Covers further down load right after the page, so a fast scroll never meets an empty screen
+  addEventListener("load", () => $$('.card img[loading="lazy"]').forEach(i => { i.loading = "eager"; }));
+
   // Kolaba: screens step through the phone in the middle, endlessly. Hover freezes them mid-move and lets them continue.
   $$(".strip").forEach(strip => {
     const st = strip.closest(".stage"), card = strip.closest(".card a"), base = [...strip.children], n = base.length;
