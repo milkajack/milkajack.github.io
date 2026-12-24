@@ -8,8 +8,11 @@
     en: { on: "Online now", off: "Offline, open for projects", city: t => t + " in Warsaw" }
   }[root.lang];
 
-  // Language: keep the open tab when switching
-  $$(".lang a").forEach(a => a.addEventListener("click", () => { a.hash = location.hash; }));
+  // Language: keep the open tab when switching and remember the choice for the next visit
+  $$(".lang a").forEach(a => a.addEventListener("click", () => {
+    a.hash = location.hash;
+    try { localStorage.setItem("lang", a.lang); } catch (_) {}
+  }));
 
   // Theme
   const sw = $(".theme");
