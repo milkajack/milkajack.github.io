@@ -67,7 +67,7 @@
     label(); arm();
   }
 
-  // Stages: case headers always run, covers run on hover (or in view on touch screens)
+  // Stages: case headers and app covers always run; site covers scroll on hover (CSS), or in view on touch screens
   const touch = matchMedia("(hover: none)");
   const seen = new IntersectionObserver(es => es.forEach(x => { x.target.classList.toggle("seen", x.isIntersecting); }), { threshold: .35 });
   $$(".stage").forEach(s => {
@@ -83,16 +83,30 @@
     });
   });
 
-  // Kolaba: screens step through the phone in the middle, endlessly
+  // Kolaba: screens step through the phone in the middle, endlessly. Hover freezes them mid-move and lets them continue.
   $$(".strip").forEach(strip => {
-    const st = strip.closest(".stage"), base = [...strip.children], n = base.length;
+    const st = strip.closest(".stage"), card = strip.closest(".card a"), base = [...strip.children], n = base.length;
     for (let k = 0; k < 2; k++) base.forEach(i => strip.append(i.cloneNode()));
-    let i = n;
+    let i = n, hold = false, wait = 0, last = performance.now();
     const go = smooth => { strip.classList.toggle("move", smooth); strip.style.setProperty("--i", i); };
     go(false);
     if (still.matches) return;
-    strip.addEventListener("transitionend", ev => { if (ev.target === strip && i >= n * 2) { i -= n; go(false); } });
-    setInterval(() => { if (document.hidden || !st.classList.contains("seen") || st.classList.contains("paused")) return; if (i >= n * 2) { i -= n; go(false); strip.offsetWidth; } i++; go(true); }, 2400);
+    const moves = () => strip.getAnimations();
+    const frozen = () => hold || st.classList.contains("paused");
+    const sync = () => moves().forEach(a => frozen() ? a.pause() : a.play());
+    if (card && !touch.matches) {
+      card.addEventListener("pointerenter", () => { hold = true; sync(); });
+      card.addEventListener("pointerleave", () => { hold = false; sync(); });
+    }
+    new MutationObserver(sync).observe(st, { attributes: true, attributeFilter: ["class"] });
+    setInterval(() => {
+      const now = performance.now(), dt = Math.min(now - last, 200); last = now;
+      if (document.hidden || frozen() || !st.classList.contains("seen") || moves().length) return;
+      if ((wait += dt) < 1300) return;
+      wait = 0;
+      if (i >= n * 2) { i -= n; go(false); strip.offsetWidth; }
+      i++; go(true);
+    }, 100);
   });
 
   // Gallery reveal
