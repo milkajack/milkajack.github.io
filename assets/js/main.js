@@ -2,6 +2,15 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)");
 
+  const T = {
+    ru: { on: "Онлайн", off: "Не в сети, пишите", city: t => t + " в Варшаве", play: "Запустить анимацию", pause: "Остановить анимацию", playR: "Запустить отзывы", pauseR: "Остановить отзывы" },
+    uk: { on: "Онлайн", off: "Не в мережі, пишіть", city: t => t + " у Варшаві", play: "Запустити анімацію", pause: "Зупинити анімацію", playR: "Запустити відгуки", pauseR: "Зупинити відгуки" },
+    en: { on: "Online now", off: "Offline, open for projects", city: t => t + " in Warsaw", play: "Play animation", pause: "Pause animation", playR: "Play reviews", pauseR: "Pause reviews" }
+  }[root.lang];
+
+  // Language: keep the open tab when switching
+  $$(".lang a").forEach(a => a.addEventListener("click", () => { a.hash = location.hash; }));
+
   // Theme
   const sw = $(".theme");
   const setTheme = t => {
@@ -23,8 +32,8 @@
       const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" }).format(new Date());
       const h = parseInt(time, 10), on = h >= from && h < to;
       st.classList.toggle("on", on);
-      $("[data-state]", st).textContent = on ? "Online now" : "Offline, open for projects";
-      $("[data-clock]", st).textContent = time + " in Warsaw";
+      $("[data-state]", st).textContent = on ? T.on : T.off;
+      $("[data-clock]", st).textContent = T.city(time);
     };
     tick(); setInterval(tick, 15000);
   }
@@ -60,7 +69,7 @@
     const go = d => list.scrollTo({ left: ((at() + d + n) % n) * list.clientWidth, behavior: still.matches ? "instant" : "smooth" });
     const busy = () => document.hidden || (matchMedia("(hover: hover)").matches && list.matches(":hover")) || !!$(":focus-visible", rv);
     const arm = () => { clearInterval(timer); if (!off) timer = setInterval(() => { if (!busy()) go(1); }, 6000); };
-    const label = () => { pb.setAttribute("aria-pressed", off); pb.setAttribute("aria-label", off ? "Play reviews" : "Pause reviews"); };
+    const label = () => { pb.setAttribute("aria-pressed", off); pb.setAttribute("aria-label", off ? T.playR : T.pauseR); };
     $$("[data-dir]", rv).forEach(b => b.addEventListener("click", () => { go(+b.dataset.dir); arm(); }));
     pb.addEventListener("click", () => { off = !off; label(); arm(); });
     list.addEventListener("touchstart", arm, { passive: true });
@@ -79,7 +88,7 @@
     if (still.matches) { b.remove(); return; }
     b.addEventListener("click", () => {
       const off = s.classList.toggle("paused");
-      b.setAttribute("aria-pressed", off); b.setAttribute("aria-label", off ? "Play animation" : "Pause animation");
+      b.setAttribute("aria-pressed", off); b.setAttribute("aria-label", off ? T.play : T.pause);
     });
   });
 

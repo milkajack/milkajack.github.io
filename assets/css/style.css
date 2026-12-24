@@ -1,5 +1,7 @@
 @font-face{font-family:"Host Grotesk";src:url(../fonts/host-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193}
 @font-face{font-family:"Host Grotesk";src:url(../fonts/host-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+/* Cyrillic for the Russian and Ukrainian pages: Host Grotesk has none, Onest (OFL) is its closest match */
+@font-face{font-family:"Host Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5.3.1/files/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
 @view-transition{navigation:auto}
 :root{color-scheme:light;--bg:oklch(.995 .001 260);--sf:oklch(.962 .002 260);--sf2:oklch(.925 .003 260);--fg:oklch(.18 .005 260);--mt:oklch(.48 .008 260);--ln:oklch(.9 .003 260);--on:oklch(.72 .19 150);--r:18px;--g:12px;--side:372px;--ease:cubic-bezier(.16,1,.3,1)}
 [data-theme=dark]{color-scheme:dark;--bg:oklch(.145 .003 260);--sf:oklch(.2 .004 260);--sf2:oklch(.27 .005 260);--fg:oklch(.96 .002 260);--mt:oklch(.71 .007 260);--ln:oklch(.28 .005 260)}
@@ -41,6 +43,13 @@ main:focus{outline:none}
 [data-theme=dark] .theme::before{transform:translateX(36px);background:var(--sf2)}
 .theme span{position:relative;display:grid;place-items:center;width:36px;height:36px;font-size:17px}
 
+.lang{display:flex;align-items:center;padding:4px;height:44px;border-radius:99px;background:var(--sf);flex:none}
+.lang a{display:grid;place-items:center;min-width:38px;height:36px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mt);transition:color .18s,background .18s}
+.lang a:hover{color:var(--fg)}
+.lang a[aria-current]{background:var(--sf2);color:var(--fg)}
+.lang.in-bar{margin-left:auto}
+.lang.in-side{display:none}
+
 /* home: fixed left, scrolling right */
 .home{padding-left:var(--side)}
 .side{position:fixed;inset:0 auto 0 0;width:var(--side);padding:14px 20px 12px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
@@ -48,7 +57,8 @@ main:focus{outline:none}
 .me{width:44px;height:44px;border-radius:50%}
 .who{flex:1;line-height:1.25}
 .who span{display:block;font-size:14px}
-.status{display:flex;align-items:center;gap:8px;align-self:flex-start;margin-top:20px;padding:7px 14px 7px 12px;border-radius:99px;background:var(--sf);font-size:14px}
+.status{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:99px;background:var(--sf);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--mt)}
 .status.on i{background:var(--on);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--on) 55%,#0000)}60%,100%{box-shadow:0 0 0 7px #0000}}
@@ -64,7 +74,9 @@ main:focus{outline:none}
 .reviews ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
 .reviews li{flex:0 0 100%;scroll-snap-align:start}
 .reviews figure{display:flex;flex-direction:column;gap:8px;height:100%}
-.stars{display:flex;align-items:center;min-height:20px;gap:2px;font-size:14px}
+.stars{display:flex;align-items:center;justify-content:space-between;min-height:20px;font-size:14px}
+.stars>span{display:flex;gap:2px}
+.stars small{font-size:13px;color:var(--mt)}
 .reviews blockquote{font-size:17px;line-height:1.32;letter-spacing:-.015em;min-height:4em}
 .reviews figcaption{display:flex;gap:10px;align-items:center;margin-top:auto;font-size:14px;line-height:1.25}
 .reviews figcaption img{border-radius:50%;background:oklch(.88 .03 90)}
@@ -86,6 +98,7 @@ main:focus{outline:none}
 .tabs a:hover{color:var(--fg)}
 .tabs a[aria-selected=true]{background:var(--sf2);color:var(--fg)}
 .tabs sup{font-size:11px;margin-left:3px;line-height:1;transform:translateY(-2px)}
+.panel{scroll-margin-top:120px}
 .panel[hidden]{display:none}
 .js .panel{animation:rise .6s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -205,7 +218,7 @@ main:focus{outline:none}
 .awards .cap p{flex-basis:100%;color:var(--mt);font-size:15px}
 
 /* case page */
-.case .bar{padding:0 var(--g)}.case .bar .blur{left:0;right:0}.case .bar nav{margin-right:auto}
+.case .bar{padding:0 var(--g)}.case .bar .blur{left:0;right:0}.case .bar nav:not(.lang){margin-right:auto}
 .hero{position:relative;margin:0 var(--g);height:min(calc(100dvh - 236px),820px);min-height:440px}
 .hero .stage{height:100%;border-radius:var(--r)}
 .hero .stage>.dev{animation:enter 1.3s var(--ease) both}
@@ -249,8 +262,15 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 .next:hover .ic{transform:translateX(5px)}
 .dock{display:none}
 
+/* longer words in Russian and Ukrainian */
+:lang(ru) .side h1,:lang(uk) .side h1{font-size:28px}
+:lang(ru) .facts dl div,:lang(uk) .facts dl div{grid-template-columns:104px 1fr}
+:lang(ru) .panel .lead,:lang(uk) .panel .lead{font-size:clamp(28px,3.2vw,46px);max-width:20ch}
+/* no room next to the tabs: the switch moves to the left panel */
+@media (max-width:1180px){.lang.in-bar{display:none}.lang.in-side{display:flex}}
+@media (min-width:1000px) and (max-width:1180px){.status [data-clock]{display:none}}
 @media (min-width:1600px){:root{--side:420px}.side h1{font-size:38px}.bio{font-size:17px}}
-@media (max-height:780px) and (min-width:1000px){.side h1{font-size:28px;margin-top:16px}.bio{margin-top:10px;font-size:15px}.stats{margin:14px 0}.status{margin-top:14px}.reviews blockquote{font-size:16px}}
+@media (max-height:780px) and (min-width:1000px){.side h1{font-size:28px;margin-top:16px}.bio{margin-top:10px;font-size:15px}.stats{margin:14px 0}.meta{margin-top:14px}.reviews blockquote{font-size:16px}}
 @media (max-width:1240px) and (min-width:1000px){:root{--side:330px}.side h1{font-size:28px}.steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}.cap .kind{display:none}}
 @media (max-width:999px){
  .home{padding:0}
