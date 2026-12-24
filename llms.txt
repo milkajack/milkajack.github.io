@@ -21,7 +21,6 @@
 - [MR.BONE](https://milkajack.github.io/work/mrbone.html): Art direction, UX/UI and motion for MR.BONE, a character-led NFT collection site. Winner of Favourite Web Design at WD Awards.
 - [Storm Traffic](https://milkajack.github.io/work/storm-traffic.html): Strategy, UX/UI design, illustration and motion for Storm Traffic, an international affiliate marketing team hiring media buyers.
 - [Black Ring](https://milkajack.github.io/work/black-ring.html): Brand direction, UX/UI, 3D and motion for Black Ring, an entertainment marketing company with a dark, high-impact corporate website.
-- [Kowalski & Partners](https://milkajack.github.io/work/kowalski.html): Research, UX/UI design, design system and motion for Kowalski & Partners, a full-service law firm website for businesses in Poland.
 - [Serenity](https://milkajack.github.io/work/serenity.html): Information architecture and UX/UI design for Serenity, an international consultancy offering company registration and legal services.
 
 ## Hire

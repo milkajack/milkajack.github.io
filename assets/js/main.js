@@ -51,14 +51,20 @@
     if (location.hash) requestAnimationFrame(() => scrollTo({ top: innerWidth < 1000 ? main.offsetTop : 0, behavior: "instant" }));
   }
 
-  // Reviews
+  // Reviews: change every 6 seconds, wait while the pointer or keyboard focus is inside
   const rv = $(".reviews");
   if (rv) {
-    const list = $("ul", rv), btns = $$("[data-dir]", rv), n = list.children.length;
+    const list = $("ul", rv), n = list.children.length, pb = $(".rev-pause", rv);
+    let off = still.matches, timer;
     const at = () => Math.round(list.scrollLeft / list.clientWidth);
-    const sync = () => btns.forEach(b => { b.disabled = b.dataset.dir < 0 ? at() <= 0 : at() >= n - 1; });
-    btns.forEach(b => b.addEventListener("click", () => list.scrollTo({ left: (at() + +b.dataset.dir) * list.clientWidth, behavior: still.matches ? "instant" : "smooth" })));
-    list.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+    const go = d => list.scrollTo({ left: ((at() + d + n) % n) * list.clientWidth, behavior: still.matches ? "instant" : "smooth" });
+    const busy = () => document.hidden || (matchMedia("(hover: hover)").matches && list.matches(":hover")) || !!$(":focus-visible", rv);
+    const arm = () => { clearInterval(timer); if (!off) timer = setInterval(() => { if (!busy()) go(1); }, 6000); };
+    const label = () => { pb.setAttribute("aria-pressed", off); pb.setAttribute("aria-label", off ? "Play reviews" : "Pause reviews"); };
+    $$("[data-dir]", rv).forEach(b => b.addEventListener("click", () => { go(+b.dataset.dir); arm(); }));
+    pb.addEventListener("click", () => { off = !off; label(); arm(); });
+    list.addEventListener("touchstart", arm, { passive: true });
+    label(); arm();
   }
 
   // Stages: case headers always run, covers run on hover (or in view on touch screens)
@@ -66,7 +72,7 @@
   const seen = new IntersectionObserver(es => es.forEach(x => { x.target.classList.toggle("seen", x.isIntersecting); }), { threshold: .35 });
   $$(".stage").forEach(s => {
     seen.observe(s);
-    if (s.closest(".hero, .wide") || touch.matches) s.classList.add("auto");
+    if (s.closest(".hero, .loop") || touch.matches) s.classList.add("auto");
   });
   $$(".pause").forEach(b => {
     const s = $(".stage", b.parentElement);
