@@ -73,7 +73,7 @@ main:focus{outline:none}
 .reviews{margin-top:auto;padding:14px;border-radius:var(--r);background:var(--sf);flex:none}
 .rev-nav{display:flex;align-items:center;gap:6px}
 .rev-nav h2{flex:1;font-size:16px}
-.reviews ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
+.reviews ul{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
 .reviews li{flex:0 0 100%;scroll-snap-align:start}
 .reviews figure{display:flex;flex-direction:column;gap:8px;height:100%}
 .stars{display:flex;align-items:center;justify-content:space-between;min-height:20px;font-size:14px}
@@ -82,6 +82,7 @@ main:focus{outline:none}
 .reviews blockquote{font-size:17px;line-height:1.32;letter-spacing:-.015em;min-height:4em}
 .reviews figcaption{display:flex;gap:10px;align-items:center;margin-top:auto;font-size:14px;line-height:1.25}
 .reviews figcaption img{border-radius:50%;background:oklch(.88 .03 90)}
+.ini{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--sf2);color:var(--fg);font-style:normal;font-size:14px;font-weight:500}
 .reviews figcaption b{color:var(--fg)}
 .reviews figcaption b,.reviews figcaption .mute{display:block}
 .home main{padding:0 var(--g) 0 0;min-height:100dvh;display:flex;flex-direction:column}

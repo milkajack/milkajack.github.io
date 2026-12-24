@@ -68,8 +68,11 @@
   if (rv) {
     const list = $("ul", rv), n = list.children.length;
     let timer;
-    const at = () => Math.round(list.scrollLeft / list.clientWidth);
-    const go = d => list.scrollTo({ left: ((at() + d + n) % n) * list.clientWidth, behavior: still.matches ? "instant" : "smooth" });
+    const step = () => list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;  // slide plus gap
+    const at = () => Math.round(list.scrollLeft / step());
+    let goal = null, rest;  // the slide being scrolled to, so quick clicks add up
+    const go = d => { goal = ((goal ?? at()) + d + n) % n; list.scrollTo({ left: goal * step(), behavior: still.matches ? "instant" : "smooth" }); };
+    list.addEventListener("scroll", () => { clearTimeout(rest); rest = setTimeout(() => { goal = null; }, 200); }, { passive: true });
     const busy = () => document.hidden || (matchMedia("(hover: hover)").matches && list.matches(":hover")) || !!$(":focus-visible", rv);
     const arm = () => { clearInterval(timer); if (!still.matches) timer = setInterval(() => { if (!busy()) go(1); }, 6000); };
     $$("[data-dir]", rv).forEach(b => b.addEventListener("click", () => { go(+b.dataset.dir); arm(); }));
