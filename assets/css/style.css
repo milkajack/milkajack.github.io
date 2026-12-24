@@ -216,8 +216,21 @@ main:focus{outline:none}
 .cert{aspect-ratio:4/5;border-radius:var(--r);background:var(--sf);display:grid;place-items:center;overflow:hidden}
 .cert img{width:68%;max-height:84%;object-fit:contain;transition:transform .6s var(--ease)}
 .awards a:hover img{transform:scale(1.04)}
-.awards .cap{flex-wrap:wrap}
+.awards .cap{flex-wrap:wrap}.awards .cap h3{flex:1 1 0;min-width:0}
 .awards .cap p{flex-basis:100%;color:var(--mt);font-size:15px}
+/* desktop: the awards tab fits the window, the cards give up height first; it scrolls only in very low windows */
+@media (min-width:1000px){
+ .home main:has(#awards:not([hidden])){height:100dvh;min-height:600px}
+ #awards:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(16px,4vh,40px) 20px 0}
+ #awards .lead{margin-bottom:clamp(20px,5vh,56px);flex:none}
+ #awards .awards{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #awards li{container-type:inline-size;min-height:0}
+ #awards li a{height:100%;display:flex;flex-direction:column}
+ #awards .cert{position:relative;flex:0 1 125cqw;min-height:0;aspect-ratio:auto}
+ #awards .cert img{position:absolute;inset:8% 16%;width:68%;height:84%;max-height:none}
+ #awards .cap{flex:none}
+ main:has(#awards:not([hidden])) .foot-line{padding-top:16px}
+}
 
 /* case page */
 .case .bar{padding:0 var(--g)}.case .bar .blur{left:0;right:0}.case .bar nav:not(.lang){margin-right:auto}
