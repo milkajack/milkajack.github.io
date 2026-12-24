@@ -43,6 +43,8 @@ main:focus{outline:none}
 [data-theme=dark] .theme::before{transform:translateX(36px);background:var(--sf2)}
 .theme span{position:relative;display:grid;place-items:center;width:36px;height:36px;font-size:17px}
 
+/* one width for all three languages, so the header does not jump when the language changes */
+.bar .cta{width:224px;padding:0;flex:none}.bar .cta.fh{width:268px}
 .lang{display:flex;align-items:center;padding:4px;height:44px;border-radius:99px;background:var(--sf);flex:none}
 .lang a{display:grid;place-items:center;min-width:38px;height:36px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mt);transition:color .18s,background .18s}
 .lang a:hover{color:var(--fg)}
@@ -87,12 +89,12 @@ main:focus{outline:none}
 .bar>*{pointer-events:auto}
 /* progressive blur: content scrolls away under the header instead of being cut */
 .bar .blur{position:absolute;z-index:-1;inset:0 calc(var(--g)*-1) auto calc(var(--g)*-1);height:100%;pointer-events:none}
+/* blur only, no tint: it must not lighten or darken what is under it */
 .blur i{position:absolute;inset:0;--b:1px;--m:80%;--n:100%;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask:linear-gradient(#000 var(--m),#0000 var(--n)),linear-gradient(90deg,#0000,#000 12px);-webkit-mask-composite:source-in;mask:linear-gradient(#000 var(--m),#0000 var(--n)),linear-gradient(90deg,#0000,#000 12px);mask-composite:intersect}
 .blur i:nth-child(2){--b:3px;--m:60%;--n:88%}
 .blur i:nth-child(3){--b:6px;--m:42%;--n:74%}
 .blur i:nth-child(4){--b:10px;--m:24%;--n:60%}
 .blur i:nth-child(5){--b:16px;--m:8%;--n:46%}
-.blur i:nth-child(6){-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none;background:linear-gradient(color-mix(in oklab,var(--bg) 78%,#0000),color-mix(in oklab,var(--bg) 40%,#0000) 55%,#0000)}
 .tabs{display:flex;padding:0;border-radius:99px;background:var(--sf)}
 .tabs a{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:500;color:var(--mt);transition:color .18s,background .18s;white-space:nowrap}
 .tabs a:hover{color:var(--fg)}
