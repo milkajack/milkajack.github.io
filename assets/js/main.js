@@ -23,6 +23,19 @@
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("flip")));
   });
 
+  // Cookie bar: shown where consent is needed (see the script in the page head) or from the button on the privacy page
+  const ck = $(".ck"), again = $("[data-ck-open]");
+  if (ck) {
+    ck.hidden = !window.askCookies;
+    $$("[data-ck]", ck).forEach(b => b.addEventListener("click", () => {
+      const v = b.dataset.ck === "yes" ? "granted" : "denied";
+      try { localStorage.setItem("cookies", b.dataset.ck); } catch (_) {}
+      if (window.clarity) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: v });
+      ck.hidden = true; if (again) again.focus({ preventScroll: true });
+    }));
+    if (again) again.addEventListener("click", () => { ck.hidden = false; $("button", ck).focus({ preventScroll: true }); });
+  }
+
   // Tabs with real URLs (#services and so on)
   const tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]'), main = $("main");
   if (tabs.length) {

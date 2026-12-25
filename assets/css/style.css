@@ -283,6 +283,10 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 .doc .facts h1{hyphens:manual;font-size:clamp(40px,3.6vw,60px)}.doc .facts .mute{margin-top:16px;font-size:14px}
 .doc .body{max-width:760px}.doc .body section+section{margin-top:36px}
 .doc .body h2{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}.doc .body section p{font-size:17px;line-height:1.5}.doc .body p+p{margin-top:12px}
+.ck{position:fixed;z-index:31;right:var(--g);bottom:var(--g);width:min(400px,calc(100vw - 24px));padding:16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--ln);box-shadow:0 1px 2px oklch(0 0 0/.12),0 14px 40px oklch(0 0 0/.18);font-size:15px}
+.ck[hidden]{display:none}.ck a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.ck .btn{justify-content:center}
+.doc [data-ck-open]{margin-top:16px}
 .dock{display:none}
 
 /* longer words in Russian and Ukrainian */
@@ -309,6 +313,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
  .panel .lead{margin-bottom:32px}
  .steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}
  .dock{display:block;position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+ .ck{left:12px;right:12px;width:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)}
  .dock .btn{width:100%;min-height:52px;font-size:16px;box-shadow:0 1px 2px oklch(0 0 0/.2),0 10px 28px oklch(0 0 0/.22)}
  .hero{top:60px;height:min(66dvh,150vw);min-height:360px}
  .hero:has(.s-image){height:auto;min-height:0;aspect-ratio:4/3}
@@ -330,3 +335,4 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
  .s-hand{--u:calc(100cqh/.7)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:367px){.case .bar{gap:4px;padding:0 8px}.case .bar .btn.quiet{padding:0 12px;gap:5px;font-size:14px}.case .bar .lang a{min-width:30px;padding:0}}
