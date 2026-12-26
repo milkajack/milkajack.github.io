@@ -120,6 +120,17 @@
     }, 100);
   });
 
+  // MR.BONE: the symbols take turns in place of the O, like in the preloader of its site. One timer, so exactly one is visible.
+  const bone = $(".bone");
+  if (bone && !still.matches) {
+    const st = bone.closest(".stage"), card = bone.closest("a"), sym = $$(".sym", bone);
+    let k = 0;
+    setInterval(() => {
+      if (document.hidden || !st.classList.contains("seen") || (!touch.matches && card.matches(":hover")) || card.matches(":focus-visible")) return;
+      sym[k].classList.remove("on"); k = (k + 1) % sym.length; sym[k].classList.add("on");
+    }, 80);
+  }
+
   // Gallery reveal
   if (!still.matches) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });

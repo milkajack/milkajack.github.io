@@ -159,13 +159,7 @@ main:focus{outline:none}
 .s-logo img,.bone{display:block;width:62cqw;height:auto}
 .l-mrbone{background:url(../img/logos/noise.webp) 0 0/640px,var(--stage)}
 .bone{width:74cqw;fill:#eae6d8;overflow:visible}
-.sym{visibility:hidden}.sym:first-of-type{visibility:visible}
-.auto .sym{animation:sym .4s step-end infinite;animation-play-state:paused}
-.auto.seen .sym{animation-play-state:running}
-.sym:nth-of-type(2){animation-delay:-.32s!important}.sym:nth-of-type(3){animation-delay:-.24s!important}.sym:nth-of-type(4){animation-delay:-.16s!important}.sym:nth-of-type(5){animation-delay:-.08s!important}
-@keyframes sym{0%{visibility:visible}20%,100%{visibility:hidden}}
-.card a:focus-visible .sym{animation-play-state:paused}
-@media (hover:hover){.card a:hover .sym{animation-play-state:paused}}
+.sym{visibility:hidden}.sym.on{visibility:visible}
 .s-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .reel{--gap:clamp(8px,.9cqw,14px);--h:calc((100cqh - var(--gap)*4)/3);position:absolute;inset:var(--gap) 0;display:flex;flex-direction:column;gap:var(--gap)}
 .line{display:flex;width:max-content;animation:line 80s linear infinite;animation-play-state:paused}
