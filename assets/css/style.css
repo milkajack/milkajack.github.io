@@ -153,7 +153,20 @@ main:focus{outline:none}
 .monitor .foot{width:30%;height:1.3cqw;margin:0 auto;background:linear-gradient(#eceef0,#a4a7ac);border-radius:.5cqw;box-shadow:0 1.6cqw 2.4cqw oklch(0 0 0/.35)}
 .s-monitor{perspective:1600px}
 .s-monitor .dev{width:min(76cqw,112cqh);transform:rotateY(-11deg) rotateX(3deg)}
-.s-image img,.s-first img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* logo covers. The MR.BONE symbols share one slot, so the letters never move; 80 ms per symbol, as in the preloader of its site */
+.s-logo{display:grid;place-items:center}
+.s-logo::after{content:"";position:absolute;inset:0;border-radius:var(--r);box-shadow:inset 0 0 0 1px oklch(1 0 0/.09);pointer-events:none}
+.s-logo img,.bone{display:block;width:62cqw;height:auto}
+.l-mrbone{background:url(../img/logos/noise.webp) 0 0/640px,var(--stage)}
+.bone{width:74cqw;fill:#eae6d8;overflow:visible}
+.sym{visibility:hidden}.sym:first-of-type{visibility:visible}
+.auto .sym{animation:sym .4s step-end infinite;animation-play-state:paused}
+.auto.seen .sym{animation-play-state:running}
+.sym:nth-of-type(2){animation-delay:-.32s!important}.sym:nth-of-type(3){animation-delay:-.24s!important}.sym:nth-of-type(4){animation-delay:-.16s!important}.sym:nth-of-type(5){animation-delay:-.08s!important}
+@keyframes sym{0%{visibility:visible}20%,100%{visibility:hidden}}
+.card a:focus-visible .sym{animation-play-state:paused}
+@media (hover:hover){.card a:hover .sym{animation-play-state:paused}}
+.s-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .reel{--gap:clamp(8px,.9cqw,14px);--h:calc((100cqh - var(--gap)*4)/3);position:absolute;inset:var(--gap) 0;display:flex;flex-direction:column;gap:var(--gap)}
 .line{display:flex;width:max-content;animation:line 80s linear infinite;animation-play-state:paused}
 .line:nth-child(2){animation-direction:reverse;animation-duration:95s}
