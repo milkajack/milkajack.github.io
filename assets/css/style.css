@@ -160,6 +160,21 @@ main:focus{outline:none}
 .l-mrbone{background:url(../img/logos/noise.webp) 0 0/640px,var(--stage)}
 .bone{width:74cqw;fill:#eae6d8;overflow:visible}
 .sym{visibility:hidden}.sym.on{visibility:visible}
+/* Black Ring: the ball rolls 2 s each way and lights the letters inside it. --u is one unit of the 140 x 36 logo.
+   --x is the ball centre in those units: one animated number moves both the ball and the round window in the bright letters,
+   so they cannot drift apart (two separate animations did, by a frame) */
+@property --x{syntax:"<number>";inherits:true;initial-value:54}
+.l-black-ring{background:radial-gradient(90cqw 130cqh at 0 50%,#4b211b 0,#2a1512 38%,#0d0d0d00 100%),var(--stage)}
+.ring{--u:calc(62cqw/140);--x:54;position:relative;width:62cqw}
+.ring img:first-child{opacity:.2}
+.ring i{position:absolute;top:0;left:calc(var(--u)*-18);width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;background:radial-gradient(circle at 36% 62%,#e02d0c 0,#ea432c 32%,#f96a55 68%,#ff8571 100%);transform:translateX(calc(var(--u)*var(--x)))}
+.ring img:last-child{position:absolute;inset:0;clip-path:circle(calc(var(--u)*17.9) at calc(var(--u)*var(--x)) 50%)}
+.auto .ring{animation:ball 2s cubic-bezier(.65,0,.35,1) infinite alternate paused}
+.auto.seen .ring{animation-play-state:running}
+@keyframes ball{from{--x:6}to{--x:133}}
+.card a:focus-visible .ring{animation-play-state:paused}
+@media (hover:hover){.card a:hover .ring{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.ring img:first-child{opacity:1}}
 .s-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .reel{--gap:clamp(8px,.9cqw,14px);--h:calc((100cqh - var(--gap)*4)/3);position:absolute;inset:var(--gap) 0;display:flex;flex-direction:column;gap:var(--gap)}
 .line{display:flex;width:max-content;animation:line 80s linear infinite;animation-play-state:paused}
