@@ -45,7 +45,39 @@ main:focus{outline:none}
 .theme span{position:relative;display:grid;place-items:center;width:36px;height:36px;font-size:17px}
 
 /* one width for all three languages, so the header does not jump when the language changes */
-.bar .cta{width:224px;padding:0;flex:none}.bar .cta.fh{width:268px}
+.bar .cta{width:236px;flex:none}.bar .cta.fh{width:268px;--pr:12px}
+
+/* main button: a light runs round the edge; on hover it lights up and the circle rolls to the other side */
+@property --off{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --arc{syntax:"<percentage>";inherits:true;initial-value:5%}
+@property --tip{syntax:"<color>";inherits:true;initial-value:#fff}
+.cta{--h:44px;--k:5px;--pr:20px;--c1:#0cb4c0;--c2:#25f0dc;--roll:.7s cubic-bezier(.65,0,.35,1);--lit:.8s cubic-bezier(.25,1,.5,1);position:relative;isolation:isolate;overflow:hidden;min-height:var(--h);padding:0 var(--pr) 0 calc(var(--h) + 8px);background:oklch(.19 .018 200);color:#fff;transition:--off var(--lit),--arc var(--lit),--tip var(--lit),transform .18s}
+[data-theme=dark] .cta{background:oklch(.245 .022 200)}
+.cta:hover{background:oklch(.19 .018 200)}[data-theme=dark] .cta:hover{background:oklch(.245 .022 200)}
+.fx,.fx i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.fx{z-index:-1}
+.fx-ring{padding:1px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx-ring::before,.fx-dots::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%}
+.fx-ring::before{background:conic-gradient(from calc(0deg - var(--off)),#0000,var(--c1) var(--arc),var(--tip) calc(var(--arc)*2),var(--c2) calc(var(--arc)*3),#0000 calc(var(--arc)*4))}
+.fx .fx-dots{inset:3px;opacity:.4;overflow:hidden;-webkit-mask:radial-gradient(circle at 2px 2px,#000 .5px,#0000 0) 0 0/4px 4px space;mask:radial-gradient(circle at 2px 2px,#000 .5px,#0000 0) 0 0/4px 4px space}
+.fx-dots::before{rotate:45deg;background:conic-gradient(#fff,#0000 10% 90%,#fff)}
+.fx .fx-gloss{inset:auto 0;top:50%;aspect-ratio:1;margin-top:-50%;border-radius:0;opacity:.4;background:linear-gradient(-50deg,#0000,var(--c1),#0000);-webkit-mask:radial-gradient(circle at 50% 100%,#0000 40%,#000);mask:radial-gradient(circle at 50% 100%,#0000 40%,#000)}
+.fx .fx-glow{inset:-8px;opacity:0;box-shadow:inset 0 -1ex 2.2rem 7px #18cfc0;transition:opacity var(--lit);animation:fx-breathe 4.5s linear infinite}
+/* the second turn runs backwards and only on hover, so the light slows down instead of jumping */
+.fx-ring::before,.fx-dots::before,.fx-gloss{animation:fx-turn 3s linear infinite,fx-turn 7.5s linear infinite reverse paused;animation-composition:add}
+@keyframes fx-turn{to{rotate:360deg}}
+@keyframes fx-breathe{50%{scale:1.2}}
+.lb{flex:1;text-align:center;transition:transform var(--roll)}
+.trk{position:absolute;inset:0 auto 0 0;width:var(--h);padding:var(--k);display:flex;justify-content:flex-end;align-items:center;pointer-events:none;transition:width var(--roll)}
+.trk span{display:grid;place-items:center;flex:none;width:calc(var(--h) - 2*var(--k));aspect-ratio:1;border-radius:50%;background:#fff;color:#0c1a1c;font-size:16px}
+@media (hover:hover){
+ .cta:hover{--arc:20%;--off:95deg;--tip:#c4fff8}
+ .cta:hover .fx-ring::before,.cta:hover .fx-dots::before,.cta:hover .fx-gloss{animation-play-state:running}
+ .cta:hover .fx-glow{opacity:1}.cta:hover .trk{width:100%}.cta:hover .lb{transform:translateX(calc(var(--pr) - var(--h) - 8px))}
+}
+.cta:focus-visible{--arc:20%;--off:95deg;--tip:#c4fff8;border-radius:99px}
+.cta:focus-visible .fx-ring::before,.cta:focus-visible .fx-dots::before,.cta:focus-visible .fx-gloss{animation-play-state:running}
+.cta:focus-visible .fx-glow{opacity:1}.cta:focus-visible .trk{width:100%}.cta:focus-visible .lb{transform:translateX(calc(var(--pr) - var(--h) - 8px))}
 .lang{display:flex;align-items:center;padding:4px;height:44px;border-radius:99px;background:var(--sf);flex:none}
 .lang a{display:grid;place-items:center;min-width:38px;height:36px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mt);transition:color .18s,background .18s}
 .lang a:hover{color:var(--fg)}
@@ -271,14 +303,15 @@ main:focus{outline:none}
 .wrap{position:relative;z-index:1;background:var(--bg)}
 .wrap::before{content:"";position:absolute;bottom:100%;left:var(--g);right:var(--g);height:var(--r);pointer-events:none;background:radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),var(--bg) var(--r)) 0 0/var(--r) 100% no-repeat,radial-gradient(circle at 0 0,#0000 calc(var(--r) - .5px),var(--bg) var(--r)) 100% 0/var(--r) 100% no-repeat}
 .hero.gone{visibility:hidden}
-.wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,3fr);gap:48px;padding:36px 20px 20px}
+.wrap{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,3fr);gap:48px;padding:36px 20px 20px}
 .facts{position:sticky;top:88px;align-self:start;max-height:calc(100dvh - 100px);overflow-y:auto;scrollbar-width:none}
 .facts h1{font-size:clamp(40px,4.2vw,68px);line-height:.98;letter-spacing:-.05em;margin:0 0 20px -.03em;padding:.04em 0 .1em .03em}
 .facts .lead{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 .facts dl{margin:28px 0 20px;border-top:1px solid var(--ln)}
 .facts dl div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
 .facts dt{color:var(--mt)}
-.live{display:flex;flex-wrap:wrap;gap:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .cta,.acts .site{grid-column:1/-1}.acts .cta{--h:52px;font-size:16px}.acts .ghost{padding:0 10px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-bottom:var(--g)}
 .trio section{background:var(--sf);border-radius:var(--r);padding:18px 18px 22px}
 .trio h2{font-size:15px;color:var(--mt);margin-bottom:32px}
@@ -299,7 +332,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 .end{margin-top:72px;padding:28px;border-radius:var(--r);background:var(--sf);display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:center}
 .end h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1.05}
 .end p{color:var(--mt);max-width:52ch}
-.end .btn{grid-column:2;grid-row:1/3}
+.end .btn{grid-column:2;grid-row:1/3}.end .cta{--h:52px;font-size:16px}
 .next{display:flex;align-items:center;gap:14px;margin-top:var(--g);padding:22px 28px;border-radius:var(--r);border:1px solid var(--ln);transition:background .18s}
 .next:hover{background:var(--sf)}
 .next b{font-size:22px;letter-spacing:-.03em}
@@ -315,6 +348,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 .ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.ck .btn{justify-content:center}
 .doc [data-ck-open]{margin-top:16px}
 .dock{display:none}
+@media (max-width:1300px){.acts .cta{--pr:14px;font-size:15px}}
 
 /* longer words in Russian and Ukrainian */
 :lang(ru) .side h1,:lang(uk) .side h1{font-size:28px}
@@ -324,7 +358,7 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
 @media (max-width:1180px){.lang.in-bar{display:none}.lang.in-side{display:flex}}
 @media (min-width:1000px) and (max-width:1220px){.side-top{gap:10px}.who span{font-size:13px;letter-spacing:-.01em;white-space:nowrap}.meta{gap:6px}.status{font-size:13px;gap:6px;padding:7px 10px;white-space:nowrap}.side .lang a{min-width:32px;padding:0 4px}}
 @media (min-width:1600px){:root{--side:420px}.side h1{font-size:38px}.bio{font-size:17px}}
-@media (max-height:780px) and (min-width:1000px){.side h1{font-size:28px;margin-top:16px}.bio{margin-top:10px;font-size:15px}.stats{margin:14px 0}.meta{margin-top:14px}.reviews blockquote{font-size:16px}}
+@media (max-height:780px) and (min-width:1000px){.facts h1{margin-bottom:12px}.facts dl{margin:18px 0 14px}.facts dl div{padding:8px 0}.acts .cta{--h:48px}.side h1{font-size:28px;margin-top:16px}.bio{margin-top:10px;font-size:15px}.stats{margin:14px 0}.meta{margin-top:14px}.reviews blockquote{font-size:16px}}
 @media (max-width:1240px) and (min-width:1000px){:root{--side:330px}.side h1{font-size:28px}.steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}.cap .kind{display:none}}
 @media (max-width:999px){
  .home{padding:0}
@@ -341,13 +375,14 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
  .steps{grid-template-columns:1fr 1fr}.steps li{min-height:180px}
  .dock{display:block;position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
  .ck{left:12px;right:12px;width:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)}
- .dock .btn{width:100%;min-height:52px;font-size:16px;box-shadow:0 1px 2px oklch(0 0 0/.2),0 10px 28px oklch(0 0 0/.22)}
+ .dock .btn{--h:54px;width:100%;font-size:16px;box-shadow:0 1px 2px oklch(0 0 0/.2),0 10px 28px oklch(0 0 0/.22)}
  .hero{top:60px;height:min(66dvh,150vw);min-height:360px}
  .hero:has(.s-image){height:auto;min-height:0;aspect-ratio:4/3}
  .case .bar .btn:not(.quiet){display:none}
  .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 12px 92px}
  .facts{max-height:none;overflow:visible;position:static;padding:0 4px}
  .facts h1{font-size:clamp(44px,13vw,72px)}
+ .acts .cta{display:none} /* the same button is always in the dock */
  .trio{grid-template-columns:1fr}.trio h2{margin-bottom:10px}
 }
 @media (max-width:640px){
@@ -362,7 +397,8 @@ figcaption,.phones p{font-size:15px;color:var(--mt)}
  .next{padding:18px;flex-wrap:wrap}.next .mute{flex-basis:100%}
  .s-hand{--u:calc(100cqh/.7)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:367px){.case .bar{gap:4px;padding:0 8px}.case .bar .btn.quiet{padding:0 12px;gap:5px;font-size:14px}.case .bar .lang a{min-width:30px;padding:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx-ring::before{rotate:300deg}.fx-dots::before{rotate:345deg}}
+@media (max-width:367px){.dock .btn,.end .cta{--pr:14px;font-size:15px}.case .bar{gap:4px;padding:0 8px}.case .bar .btn.quiet{padding:0 12px;gap:5px;font-size:14px}.case .bar .lang a{min-width:30px;padding:0}}
 @media (min-width:1000px) and (max-width:1100px){.tabs a{padding:0 11px}}
 @media (max-width:389px){.tabs a{padding:0 5px;font-size:14px}}
+@media (max-width:345px){.tabs a{padding:0 2px;font-size:13px}}
